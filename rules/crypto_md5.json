@@ -1,0 +1,11 @@
+{
+    "rule_id": "SEC-001",
+    "title": "Upgrade MD5 to SHA-256",
+    "languages": [
+        "python",
+        "javascript"
+    ],
+    "ast_query": "(call function: (attribute object: (identifier) attribute: (identifier) @method))",
+    "condition": "md5",
+    "fix_instruction": "Replace hashlib.md5 with hashlib.sha256"
+}
