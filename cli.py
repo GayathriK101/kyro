@@ -3,6 +3,7 @@ from rich import print as rprint
 from registry import LanguageRegistry
 import rule_loader
 import matcher
+import engine
 
 app = typer.Typer()
 
@@ -51,6 +52,10 @@ def scan(
             for v in file_violations:
                 rprint(f"[bold red]⚠️  [Violation Found] -> {v['filename']} [Line {v['line_number']}][/bold red]")
                 rprint(f"   - Original: {v['line_content']}")
+                rprint("🤖 Querying Local Ollama (Qwen2.5-Coder)...")
+                rprint("🛡️  Running Structural Safety Guards...")
+                fixed_line = engine.get_fix(v)
+                rprint(f"✅ AI Fix Ready: {fixed_line}")
 
     # Print a success message if no violations were found in the scanned files
     if not violations_found:
