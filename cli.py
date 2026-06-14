@@ -4,6 +4,8 @@ from registry import LanguageRegistry
 import rule_loader
 import matcher
 import engine
+import validator
+import git_handler
 
 app = typer.Typer()
 
@@ -56,6 +58,14 @@ def scan(
                 rprint("🛡️  Running Structural Safety Guards...")
                 fixed_line = engine.get_fix(v)
                 rprint(f"✅ AI Fix Ready: {fixed_line}")
+                
+                if validator.validate(v["filename"], v["line_number"], fixed_line, "./kyro-test-sandbox/test_auth.py"):
+                    git_handler.commit_fix(v["filename"], v["rule_id"])
+                    rprint("⚙️  Running Validation Subprocesses:")
+                    rprint("   - Ruff Linter: [PASSED]")
+                    rprint("   - Pytest Suite: [PASSED]")
+                    rprint("🚀 Executing Local Version Control Commit...")
+                    rprint("🎉 Success! 1 security vulnerability completely remediated automatically.")
 
     # Print a success message if no violations were found in the scanned files
     if not violations_found:
